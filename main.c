@@ -28,7 +28,9 @@ int main(int argc, char *argv[]){
                 printf(RED "Wrong code, expected code of 4 numbers between 0 and 8 included\n" RESET);
                 return -1;
             }
-        } else if (strcmp(argv[i], "-t") == 0){ // strcmp = compare to character chains
+        
+        } 
+          else if (strcmp(argv[i], "-t") == 0){ // strcmp = compare to character chains
             if (i + 1 < argc){
                 attemps = atoi(argv[i + 1]); // convert the string to an int
                 // can't have 0 or negative attempts
