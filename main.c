@@ -37,7 +37,8 @@ int main(int argc, char *argv[]){
                     return -1;
                 }
             }
-        } else {
+        } 
+          else {
             // unknown option
             printf(RED "Invalid parametre: %s\nTry with a -c or -t\n" RESET , argv[i]);
             return -1;
@@ -118,14 +119,12 @@ int main(int argc, char *argv[]){
       printf(GREEN "Well placed pieces: %d\n" RESET, r.well_placed_pieces);
       printf(ORANGE "Misplaced pieces: %d\n" RESET, r.misplaced_pieces);
     }
-    
   }
   printf(RED "GAME OVER\n" "The code was:  %s\n" RESET, codedemymastermind);
   // free only if the code was malloc by generate_code
   if (flag != 0){
     free(codedemymastermind);
   }
-
-
+  
   return 0;
 }
