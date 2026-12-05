@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #define RED   "\033[31m"
+#define BRIGHT_RED "\033[91m"
 #define GREEN "\033[32m]"
 #define ORANGE "\033[38;5;214m"
 #define RESET "\033[0m"
@@ -28,7 +29,6 @@ int main(int argc, char *argv[]){
                 printf(RED "Wrong code, expected code of 4 numbers between 0 and 8 included\n" RESET);
                 return -1;
             }
-        
         } 
           else if (strcmp(argv[i], "-t") == 0){ // strcmp = compare to character chains
             if (i + 1 < argc){
@@ -117,16 +117,20 @@ int main(int argc, char *argv[]){
       printf(GREEN "Congratz! You did it!\n" RESET);
       break;
     }
+
     else{
       printf(GREEN "Well placed pieces: %d\n" RESET, r.well_placed_pieces);
       printf(ORANGE "Misplaced pieces: %d\n" RESET, r.misplaced_pieces);
+        if (j == attemps - 1){ // last attempt used and not found
+          printf(RED "GAME OVER\n" RESET);
+          printf(BRIGHT_RED "The code was: %s\n" RESET, codedemymastermind);
+        }
     }
   }
-  printf(RED "GAME OVER\n" "The code was:  %s\n" RESET, codedemymastermind);
   // free only if the code was malloc by generate_code
   if (flag != 0){
     free(codedemymastermind);
   }
-  
+
   return 0;
 }
