@@ -102,14 +102,14 @@ int main(int argc, char *argv[]){
         }
       }
     }
-
+    
     // stdin closed so we stop the game
     if (ended == 1){
       break;
     }
-
+    
     struct t_result r = placements(buffer, codedemymastermind); // compare the guess with the code
-
+    
     if (r.well_placed_pieces == 4){ //all pieces are placed correctly
       printf(GREEN "Congratz! You did it!\n" RESET);
       break;
@@ -118,8 +118,9 @@ int main(int argc, char *argv[]){
       printf(GREEN "Well placed pieces: %d\n" RESET, r.well_placed_pieces);
       printf(ORANGE "Misplaced pieces: %d\n" RESET, r.misplaced_pieces);
     }
+    
   }
-
+  printf(RED "GAME OVER\n" "The code was:  %s\n" RESET, codedemymastermind);
   // free only if the code was malloc by generate_code
   if (flag != 0){
     free(codedemymastermind);
